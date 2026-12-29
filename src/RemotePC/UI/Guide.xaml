@@ -1,0 +1,44 @@
+<UserControl x:Class="RemotePC.UI.Guide" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+ <UserControl.Resources>
+  <Style TargetType="TextBlock" x:Key="Step"><Setter Property="Foreground" Value="{StaticResource Mint}"/><Setter Property="FontSize" Value="15"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,21,0,7"/></Style>
+ </UserControl.Resources>
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="22"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource Card}">
+    <StackPanel>
+     <TextBlock Style="{StaticResource Title}" Text="首次连接"/>
+     <TextBlock Style="{StaticResource Step}" Text="01     准备游戏电脑"/>
+     <TextBlock Style="{StaticResource Detail}" Text="完整解压后运行 RemotePC，打开「主机设置」。安装 Sunshine 时选择开机启动，安装后重新检测。点「管理 Sunshine」，在 localhost 页面创建独立的管理账号和密码。"/>
+     <TextBlock Style="{StaticResource Step}" Text="02     启用分辨率匹配"/>
+     <TextBlock Style="{StaticResource Detail}" Text="在主机设置中查看主屏支持的模式，点击「备份并启用」。在 Sunshine 的故障排除页重启服务。首次建议选择 1920 × 1080、60 FPS 和 25 Mbps。"/>
+     <TextBlock Style="{StaticResource Step}" Text="03     在控制电脑发起配对"/>
+     <TextBlock Style="{StaticResource Detail}" Text="在「我的电脑」点「＋ 添加 / 管理」，为每台电脑添加 IP 和接入分辨率，选用后点「首次配对」。回到游戏电脑，点「输入 PIN」提交 Moonlight 显示的 4 位数字。配对后，在控制电脑点「连接桌面」，在远端正常打开游戏。"/>
+     <TextBlock Style="{StaticResource Step}" Text="04     开启桌面小窗"/>
+     <TextBlock Style="{StaticResource Detail}" Text="主机开启预览共享后，控制电脑可直接点「桌面小窗」。打开「保持指定分辨率」，预览时主屏切换到所选尺寸，断开串流后继续保持。停止预览或关闭开关后恢复。关闭小窗仍保留主窗口预览。"/>
+     <Border Height="1" Background="{StaticResource Line}" Margin="0,20"/>
+     <TextBlock Text="游戏串流快捷键" FontWeight="SemiBold"/>
+     <TextBlock Style="{StaticResource Detail}" Margin="0,8,0,0" Text="按住 Ctrl + Alt + Shift，再按相应按键。&#x0a;Q  断开连接      S  性能统计      X  全屏      M  鼠标模式"/>
+    </StackPanel>
+   </Border>
+   <Border Grid.Column="2" Style="{StaticResource Card}">
+    <StackPanel>
+     <TextBlock Style="{StaticResource Title}" Text="连接与性能排查"/>
+     <TextBlock Style="{StaticResource Step}" Text="开机后黑屏或分辨率不对"/>
+     <TextBlock Style="{StaticResource Detail}" Text="确认 SunshineService 已设为自动，并接好主屏。显示器关机后若系统不再识别，可用支持目标分辨率的 HDMI / DP 显示模拟器。先退出 Windows 远程桌面并在本地登录。"/>
+     <TextBlock Style="{StaticResource Step}" Text="画面卡顿或编码占用为零"/>
+     <TextBlock Style="{StaticResource Detail}" Text="在主机任务管理器检查游戏的 GPU 3D 引擎和视频编码引擎。查看 Sunshine 日志确认实际编码器。若使用软件编码，请更新显卡驱动并检查采集屏幕所接的显卡。"/>
+     <TextBlock Style="{StaticResource Step}" Text="游戏流不稳定或解码失败"/>
+     <TextBlock Style="{StaticResource Detail}" Text="优先使用有线网络。丢包时降低码率，解码耗时高时选择 H.264 或降低分辨率。若强制硬件解码失败，可取消勾选，让 Moonlight 自动选择。"/>
+     <TextBlock Style="{StaticResource Step}" Text="预览没有画面或温度"/>
+     <TextBlock Style="{StaticResource Detail}" Text="确认远端已登录、未锁屏且共享仍在运行。仅允许可信设备访问 TCP 49365。主屏预览约 2 FPS，独占全屏游戏可改用无边框窗口。温度为「—」时，可在主机运行 LibreHardwareMonitor。"/>
+     <Border Height="1" Background="{StaticResource Line}" Margin="0,20"/>
+     <WrapPanel>
+      <Button Click="Moonlight" Content="打开 Moonlight" Margin="0,0,10,4"/>
+      <Button Click="Documentation" Content="Sunshine 文档 ↗" Style="{StaticResource Flat}" Margin="0,0,0,4"/>
+     </WrapPanel>
+    </StackPanel>
+   </Border>
+  </Grid>
+ </ScrollViewer>
+</UserControl>

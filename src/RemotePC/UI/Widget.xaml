@@ -1,0 +1,37 @@
+<Window x:Class="RemotePC.UI.Widget" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="RemotePC · 桌面小窗" Style="{StaticResource Surface}" Width="388" Height="354" MinWidth="335" MinHeight="284"
+ WindowStyle="None" Topmost="True" ShowInTaskbar="False" ResizeMode="CanResizeWithGrip" WindowStartupLocation="Manual">
+ <WindowChrome.WindowChrome><WindowChrome CaptionHeight="40" GlassFrameThickness="0" ResizeBorderThickness="5" CornerRadius="0" UseAeroCaptionButtons="False"/></WindowChrome.WindowChrome>
+ <Border BorderBrush="#395264" BorderThickness="1" CornerRadius="8" Background="#111A25">
+  <Grid>
+   <Grid.RowDefinitions><RowDefinition Height="41"/><RowDefinition Height="*"/><RowDefinition Height="92"/></Grid.RowDefinitions>
+   <DockPanel Margin="14,0,6,0">
+    <Ellipse Name="Led" Fill="{StaticResource Gold}" Height="7" Width="7" Margin="0,0,9,0"/>
+    <TextBlock Name="Address" FontWeight="SemiBold" VerticalAlignment="Center"/>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" WindowChrome.IsHitTestVisibleInChrome="True">
+     <Button Style="{StaticResource Flat}" Padding="8,7" ToolTip="连接游戏桌面" Click="Stream"><TextBlock Style="{StaticResource Glyph}" Text="&#xE768;" FontSize="13"/></Button>
+     <Button Style="{StaticResource Flat}" Padding="8,7" ToolTip="切换置顶" Click="Pin"><TextBlock Name="PinIcon" Style="{StaticResource Glyph}" Text="&#xE718;" Foreground="{StaticResource Mint}" FontSize="14"/></Button>
+     <Button Style="{StaticResource Flat}" Padding="8,7" ToolTip="显示主窗口" Click="ShowMain"><TextBlock Style="{StaticResource Glyph}" Text="&#xE740;" FontSize="14"/></Button>
+     <Button Style="{StaticResource Flat}" Padding="8,7" ToolTip="关闭小窗" Click="Dismiss"><TextBlock Style="{StaticResource Glyph}" Text="&#xE8BB;" FontSize="12"/></Button>
+    </StackPanel>
+   </DockPanel>
+   <Grid Grid.Row="1" Background="#070C11">
+    <Image Name="Mini" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <TextBlock Name="Note" Style="{StaticResource Small}" HorizontalAlignment="Center" Margin="10,0" TextWrapping="Wrap" TextAlignment="Center" Text="正在连接"/>
+    <Border Name="Live" Background="#CC0B131B" Padding="8,4" HorizontalAlignment="Left" VerticalAlignment="Top" CornerRadius="4" Margin="8" Visibility="Collapsed"
+      ToolTip="主屏分辨率由远程电脑实时上报。小窗预览最大为 768 × 432，每秒最多更新 2 次。&#x0A;关闭小窗会保留主窗口预览。要恢复主屏，请点「停止预览」或关闭「保持指定分辨率」。">
+     <TextBlock Name="SizeLabel" FontSize="12" TextWrapping="Wrap"/>
+    </Border>
+   </Grid>
+   <Grid Grid.Row="2" Margin="14,10">
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+    <TextBlock Name="GpuRow" Foreground="{StaticResource Mint}" FontWeight="SemiBold" FontSize="13"/>
+    <TextBlock Name="CpuRow" Grid.Row="1" Foreground="{StaticResource Blue}" FontWeight="SemiBold" FontSize="13"/>
+    <TextBlock Name="RamRow" Grid.Row="2" Foreground="{StaticResource Gold}" FontWeight="SemiBold" FontSize="13"/>
+    <TextBlock Name="GpuName" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" VerticalAlignment="Top" TextAlignment="Right" FontSize="12" Margin="145,1,0,0"/>
+    <TextBlock Name="CpuName" Grid.Row="1" Style="{StaticResource Small}" TextTrimming="CharacterEllipsis" VerticalAlignment="Top" TextAlignment="Right" FontSize="12" Margin="145,1,0,0"/>
+    <TextBlock Name="Encoding" Grid.Row="2" Style="{StaticResource Small}" VerticalAlignment="Top" TextAlignment="Right" FontSize="12" Margin="0,1,4,0"/>
+   </Grid>
+  </Grid>
+ </Border>
+</Window>

@@ -1,0 +1,25 @@
+Native streaming source for Moonlight Android v12.2
+Place moonlight-common-c/ directly under app/src/main/jni/moonlight-core/.
+Sources include the original license files and unmodified nested modules.
+
+GitHub gitlink references:
+https://api.github.com/repos/moonlight-stream/moonlight-android/contents/app/src/main/jni/moonlight-core/moonlight-common-c?ref=v12.2
+https://api.github.com/repos/moonlight-stream/moonlight-common-c/git/trees/874ac9548f1bd6f095ef2b435c42cdde460e7821?recursive=1
+
+Path: moonlight-common-c/
+Commit: 874ac9548f1bd6f095ef2b435c42cdde460e7821
+Source: https://codeload.github.com/moonlight-stream/moonlight-common-c/zip/874ac9548f1bd6f095ef2b435c42cdde460e7821
+Archive SHA256: 6e19484fd51d504a6b5ad530d83e30d23aaac277d2a5b856b8445ae3a72020a7
+License: moonlight-common-c/LICENSE.txt
+
+Path: moonlight-common-c/enet/
+Commit: aca87840b57f045a1f7f9299e4b1b9b8e2a5e2f1
+Source: https://codeload.github.com/cgutman/enet/zip/aca87840b57f045a1f7f9299e4b1b9b8e2a5e2f1
+Archive SHA256: c84d3ac2678484a4b59488866e8731fa28f768daa5c2e0902e0891f8cd4bcbf1
+License: moonlight-common-c/enet/LICENSE
+
+Path: moonlight-common-c/nanors/
+Commit: b1e3c22ca0cdc0bb83e3cd6ed1a2fc77869ed99a
+Source: https://codeload.github.com/sleepybishop/nanors/zip/b1e3c22ca0cdc0bb83e3cd6ed1a2fc77869ed99a
+Archive SHA256: d14dc457db6268590d42ebe059a34ef57e35bef2ae8b5e415f8561e3e1fce12d
+License: moonlight-common-c/nanors/LICENSE
